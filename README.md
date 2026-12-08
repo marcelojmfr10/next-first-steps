@@ -12,6 +12,7 @@ Primeros pasos con Next.js: rutas, layouts y enlaces activos.
 ## Arquitectura
 
 - Route group `(general)` comparte navbar sin afectar la URL.
+- Despliegue en Docker: build standalone de Next sobre `node:20-alpine`, ejecutado con `node server.js` en el puerto 3000.
 
 ### Estructura
 
@@ -20,6 +21,9 @@ Primeros pasos con Next.js: rutas, layouts y enlaces activos.
 | `app/(general)/` | about, contact, pricing con layout compartido |
 | `app/` | Home y layout raíz |
 | `components/` | navbar, active-link |
+| `DockerFile` | Imagen multi-etapa (deps, build, runner) para producción |
+| `Dockerfile.old` | Versión anterior de una sola etapa |
+| `next.config.ts` | `output: 'standalone'`, requerido por la imagen |
 
 ## Puesta en marcha
 
@@ -36,3 +40,10 @@ pnpm run dev
 | `pnpm run build` | `next build` |
 | `pnpm start` | `next start` |
 | `pnpm run lint` | `eslint` |
+
+## Docker
+
+```bash
+docker build -f DockerFile -t first-steps .
+docker run -p 3000:3000 first-steps
+```

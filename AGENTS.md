@@ -28,6 +28,13 @@ Gestor de paquetes: `pnpm`.
 | `pnpm start` | `next start` |
 | `pnpm run lint` | `eslint` |
 
+## Docker
+
+```bash
+docker build -f DockerFile -t first-steps .
+docker run -p 3000:3000 first-steps
+```
+
 ## Estructura
 
 | Ruta | Contenido |
@@ -35,10 +42,14 @@ Gestor de paquetes: `pnpm`.
 | `app/(general)/` | about, contact, pricing con layout compartido |
 | `app/` | Home y layout raíz |
 | `components/` | navbar, active-link |
+| `DockerFile` | Imagen multi-etapa (deps, build, runner) para producción |
+| `Dockerfile.old` | Versión anterior de una sola etapa |
+| `next.config.ts` | `output: 'standalone'`, requerido por la imagen |
 
 ## Arquitectura
 
 - Route group `(general)` comparte navbar sin afectar la URL.
+- Despliegue en Docker: build standalone de Next sobre `node:20-alpine`, ejecutado con `node server.js` en el puerto 3000.
 
 ## Convenciones
 
